@@ -1,4 +1,4 @@
-base_url: "http://localhost:8000"
+base_url: "https://fakestoreapi.com"
 environment: "dev"
 parallel_workers: 2
 retry_count: 2
