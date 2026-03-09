@@ -1,0 +1,34 @@
+# Sample pytest-forge configuration file.
+# Copy this to configs/dev.yml (or staging/prod) and adjust values.
+
+base_url: "http://localhost:8000"
+environment: "dev"
+
+# Parallel workers (requires pytest-xdist)
+parallel_workers: 2
+
+# Retry settings
+retry_count: 2
+retry_delay: 1.0          # Initial delay in seconds (doubles each attempt)
+
+# Browser settings (Playwright)
+headless: true
+browser: "chromium"       # chromium | firefox | webkit
+timeout: 30000            # Default timeout in milliseconds
+
+# Reporting
+screenshot_on_failure: true
+allure_results_dir: "./allure-results"
+html_report_path: "./reports/report.html"
+
+# Flakiness detection
+flakiness_threshold: 0.2  # Tests with score above this are flagged as flaky
+
+# Optional: Slack webhook (leave null to disable)
+slack_webhook_url: null
+slack_notify_on:
+  - failure               # Options: failure | always | never
+
+# Optional: Database URL (leave null to skip DB fixtures)
+db_url: null
+# db_url: "postgresql+psycopg2://user:password@localhost:5432/mydb"

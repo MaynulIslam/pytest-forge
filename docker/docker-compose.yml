@@ -1,0 +1,54 @@
+version: "3.9"
+
+# ─── Named volumes ────────────────────────────────────────────────────────────
+volumes:
+  allure-results:
+  postgres-data:
+
+# ─── Services ─────────────────────────────────────────────────────────────────
+services:
+
+  # ── Test runner ─────────────────────────────────────────────────────────────
+  test-runner:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    environment:
+      FORGE_ENV: dev
+      FORGE_DB_URL: "postgresql+psycopg2://forge:forge@postgres:5432/forge_test"
+    volumes:
+      - ../tests:/app/tests
+      - ../configs:/app/configs
+      - allure-results:/app/allure-results
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["make", "test-all"]
+
+  # ── PostgreSQL ───────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: forge_test
+      POSTGRES_USER: forge
+      POSTGRES_PASSWORD: forge
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U forge -d forge_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ── Allure report server ─────────────────────────────────────────────────────
+  allure:
+    image: frankescobar/allure-docker-service:latest
+    environment:
+      CHECK_RESULTS_EVERY_SECONDS: 5
+      KEEP_HISTORY: "1"
+    ports:
+      - "5050:5050"
+    volumes:
+      - allure-results:/app/allure-results

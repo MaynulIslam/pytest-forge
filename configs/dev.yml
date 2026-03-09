@@ -1,0 +1,14 @@
+base_url: "http://localhost:8000"
+environment: "dev"
+parallel_workers: 2
+retry_count: 2
+retry_delay: 1.0
+screenshot_on_failure: true
+headless: true
+browser: "chromium"
+timeout: 30000
+allure_results_dir: "./allure-results"
+html_report_path: "./reports/report.html"
+flakiness_threshold: 0.2
+slack_webhook_url: null
+db_url: null

@@ -1,0 +1,14 @@
+base_url: "https://staging.example.com"
+environment: "staging"
+parallel_workers: 4
+retry_count: 3
+retry_delay: 2.0
+screenshot_on_failure: true
+headless: true
+browser: "chromium"
+timeout: 45000
+allure_results_dir: "./allure-results"
+html_report_path: "./reports/report.html"
+flakiness_threshold: 0.15
+slack_webhook_url: null
+db_url: null
